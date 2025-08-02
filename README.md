@@ -47,6 +47,9 @@ A comprehensive video management platform with file upload, processing, and back
 git clone https://github.com/edstarey/video-ingest-api.git
 cd video-ingest-api
 
+# Switch to develop branch for latest features
+git checkout develop
+
 # Install dependencies
 python -m venv .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
@@ -65,6 +68,7 @@ python scripts/run_local_simple.py
 # Clone and start all services
 git clone https://github.com/edstarey/video-ingest-api.git
 cd video-ingest-api
+git checkout develop  # Latest development features
 
 # Start all services (API, Database, Redis, S3, Workers)
 docker-compose -f docker-compose.dev.yml up
@@ -207,13 +211,24 @@ pytest -m integration
 - [Background Processing](docs/BACKGROUND_PROCESSING.md)
 - [API Documentation](http://localhost:8000/docs) (when running)
 
+## 🌿 Git Flow & Branching
+
+This project follows Git Flow branching model:
+
+- **`main`** - Stable production releases
+- **`develop`** - Active development branch (default)
+- **`feature/*`** - New features (branch from develop)
+- **`hotfix/*`** - Critical fixes (branch from main)
+- **`release/*`** - Release preparation (branch from develop)
+
 ## 🤝 Contributing
 
 1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+2. Clone and switch to develop: `git clone <repo> && cd <repo> && git checkout develop`
+3. Create a feature branch: `git checkout -b feature/amazing-feature`
+4. Commit your changes: `git commit -m 'Add amazing feature'`
+5. Push to your fork: `git push origin feature/amazing-feature`
+6. Open a Pull Request to the `develop` branch
 
 ## 📄 License
 
